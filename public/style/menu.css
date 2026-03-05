@@ -1,0 +1,134 @@
+body {
+  color: #000;
+  /* padding-top: 20px; */
+  margin: 0;
+}
+
+h1 {
+  font-family: 'Brittany Signature', sans-serif;
+  font-size: 80px;
+}
+
+h2 {
+  font-family: 'Brittany Signature', sans-serif;
+  font-size: 50px;
+  margin-bottom: 10px;
+}
+
+#main-container {
+  /* display: flex; */
+  background-color: var(--main-bg-color-dark);
+  /* background: rgba(255, 255, 255, 0.3); */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  width: 50vw;
+  margin: 0 auto;
+  /* margin-top: 140px; */
+}
+
+.food-container,
+.drinks-container {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  width: 100%;
+  max-width: 800px;
+  margin-bottom: 40px;
+}
+
+.content-container {
+  padding: 20px 40px;
+}
+
+/*/////////////////////////////////////////////////////////////*/
+/*////////////////////////Media Queries////////////////////////*/
+/*/////////////////////////////////////////////////////////////*/
+
+@media only screen and (min-width:0) and (max-width: 600px) {
+  h1 {
+    font-size: 50px; /* Smaller font size for small screens */
+  }
+
+  h2 {
+    font-size: 30px; /* Smaller font size for small screens */
+  }
+
+  #main-container {
+    width: 90vw; /* Full width on small screens */
+    padding: 0px; /* Reduced padding for small screens */
+  }
+
+  .content-container {
+    padding: 20px;
+  }
+
+  .course-container p {
+    font-size: 14px; /* Smaller text for course descriptions */
+  }
+}
+
+@media only screen and (min-width:601px) and (max-width: 960px) {
+  h1 {
+    font-size: 60px; /* Slightly larger font size for medium screens */
+  }
+
+  h2 {
+    font-size: 35px; /* Slightly larger font size for medium screens */
+  }
+
+  #main-container {
+    width: 70vw; /* Full width on medium screens */
+    padding: 15px; /* Adjusted padding for medium screens */
+  }
+
+  .course-container p {
+    font-size: 16px; /* Adjusted text size for course descriptions */
+  }
+}
+
+@media only screen and (min-width: 961) and (max-width: 1280px) {
+}
+
+@media only screen and (min-width:1281) and (max-width: 1920px) {
+}
+
+@media only screen and (min-width:1921) {
+  .course-container p {
+    font-size: 18px; /* Adjusted text size for course descriptions */
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .background {
+    display: none; /* Hide the background in dark mode */
+  }
+
+  body {
+    background-color: var(--main-bg-color-dark); /* Dark background for dark mode */
+    color: var(--gradient-dark-gold); /* Dark text color for better contrast */
+  }
+
+  #main-container {
+    background-color: var(--content-bg-color-dark);
+  }
+}
+
+
+@media (prefers-color-scheme: light) {
+  .background {
+    display: none; /* Show the background in light mode */
+  }
+
+  body {
+    background-color: var(--main-bg-color);
+  }
+  
+  #main-container {
+    background-color: var(--content-bg-color);
+  }
+}

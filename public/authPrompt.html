@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+  <title>Authenticate ...</title>
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: sans-serif;
+      background-color: #2d2d2d;
+      margin: 0;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      width: 50%;
+      margin: 0 auto;
+      gap: 10px;
+    }
+    input {
+      box-sizing: border-box;
+      padding: 8px;
+      font-size: 1rem;
+      outline: none;
+      border: 1px solid;
+      width: 100%;
+      transition: box-shadow .3s ease-in-out;
+    }
+    input:focus {
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 1);
+    }
+    button {
+      padding: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 0 auto;
+      width: 40%;
+      margin-top: 20px;
+    }
+    button:active {
+      border: 1px solid black;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 1);
+    }
+    .fa-eye {
+      position: absolute;
+      top: 28%;
+      right: 5%;
+      cursor: pointer;
+    }
+    .password-container {
+      position: relative;
+    }
+    .main-container {
+      display: flex;
+      flex-direction: column;
+      width: 20%;
+    }
+    #error {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    @media only screen and (min-width:0px) and (max-width: 600px) {
+      form {
+        width: 100%;
+      }
+
+      .main-container {
+        width: 90%;
+      }
+    }
+
+    @media only screen and (min-width:601px) and (max-width: 960px) {
+      form {
+        width: 80%;
+      }
+
+      .main-container {
+        width: 70%;
+      }
+    }
+
+    @media only screen and (min-width:961px) and (max-width: 1280px) {
+      form {
+        width: 60%;
+      }
+
+      .main-container {
+        width: 60%;
+      }
+    }
+
+    @media only screen and (min-width:1281px) and (max-width: 1920px) {
+      form {
+        width: 50%;
+      }
+
+      .main-container {
+        width: 40%;
+      }
+    }
+
+    @media only screen and (min-width: 1921px) {
+
+    }
+
+    @media (prefers-color-scheme: light) {
+      body {
+        background-color: #d3d3ce;
+      }
+      i {
+        color: #75846f;
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-color: #2d2d2d;
+      }
+      input:focus {
+        box-shadow: inset 0 0 10px rgba(0, 0, 0, .8);
+      }
+      i {
+        color: black;
+      }
+    }
+  </style>
+
+
+</head>
+<body>
+  <div class="main-container">
+    <form id="login-form">
+      <input type="text" id="username" name="username" placeholder="Nutzername" required>
+      <div class="password-container">
+        <input type="password" id="passphrase" name="passphrase" placeholder="Passwort" required>
+        <i class="fa-solid fa-eye fa-eye-slash" onclick="togglePasswordVisibility(this)"></i>
+      </div>
+      <button type="submit">Login</button>
+    </form>
+    <div id="error" style="color: red;"></div>
+  </div>
+
+
+  <script>
+    const form = document.getElementById('login-form');
+    const errorDiv = document.getElementById('error');
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+
+      try {
+        const response = await fetch('/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          credentials: 'include',
+          body: JSON.stringify(data)
+        });
+
+        await response;
+        
+        if (response.status === 200) {
+          location.reload();
+        } else {
+          errorDiv.textContent = "Wrong credentials. Please try again."
+        }
+      } catch {
+        console.error('Error during login: ', error);
+      }
+    };
+    
+    function togglePasswordVisibility(icon) {
+      const input = document.getElementById('passphrase');
+      input.type = input.type === 'password' ? 'text' : 'password';
+      icon.classList.toggle("fa-eye-slash");
+    }
+  </script>
+</body>
+</html>

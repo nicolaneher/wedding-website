@@ -1,0 +1,139 @@
+#main-container {
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
+  width: 70%;
+  margin: 0 auto;
+  margin-top: 140px;
+  height: 100%;
+}
+
+.location {
+  display: flex;
+  padding: 40px;
+  border-radius: 25px;
+  background-color: var(--content-bg-color-dark);
+  column-gap: 40px;
+}
+
+.left-align {
+  float: left;
+}
+
+.right-align {
+  justify-content: end;
+  text-align: end;
+}
+
+.parking-preview {
+  object-fit: cover;
+  border-radius: 25px;
+  width: 25%;
+}
+
+.parking-name {
+  display: inline-block;
+  vertical-align: top;
+  padding: 0;
+  margin-top: 0;
+  font-size: 35px;
+  color: var(--text-color);
+  text-decoration: underline dotted;
+  cursor: pointer;
+}
+
+.parking-name:hover {
+  text-decoration: underline;
+}
+
+.parking-info {
+  font-size: 20px;
+  color: var(--text-color);
+}
+
+/*/////////////////////////////////////////////////////////////*/
+/*////////////////////////Media Queries////////////////////////*/
+/*/////////////////////////////////////////////////////////////*/
+
+@media only screen and (min-width:0px) and (max-width: 600px) {
+  #main-container {
+    width: 90%;
+  }
+
+  .location {
+    padding: 20px;
+  }
+
+  .parking-name {
+    font-size: 20px;
+  }
+
+  .parking-info {
+    font-size: 14px;
+  }
+
+  .parking-preview {
+    width: 30%;
+  }
+}
+
+@media only screen and (min-width:601px) and (max-width: 960px) {
+  #main-container {
+    width: 90%;
+  }
+
+  .location {
+    padding: 20px;
+  }
+
+  .parking-name {
+    font-size: 20px;
+  }
+
+  .parking-info {
+    font-size: 14px;
+  }
+
+  .parking-preview {
+    width: 30%;
+  }
+}
+
+@media only screen and (min-width: 961) and (max-width: 1280px) {
+}
+
+@media only screen and (min-width:1281) and (max-width: 1920px) {
+}
+
+@media only screen and (min-width:1921) {
+
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: var(--main-bg-color-dark); /* Dark background for dark mode */
+    color: var(--gradient-dark-gold); /* Dark text color for better contrast */
+  }
+
+  .location {
+    background-color: var(--content-bg-color-dark);
+  }
+
+}
+
+
+@media (prefers-color-scheme: light) {
+  body {
+    background-color: var(--main-bg-color);
+  }
+
+  .location {
+    background-color: var(--content-bg-color);
+    box-shadow: 0 0 10px rgba(0, 0, 0, .5);
+    column-gap: 20px;
+  }
+
+  .parking-info, .parking-name {
+    color: var(--text-color);
+  }
+}

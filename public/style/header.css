@@ -1,0 +1,97 @@
+#header {
+  display: flex;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px;
+  margin-bottom: 10px;
+  background-color: rgba(117, 132, 111, 1);
+  transition: all .3s ease;
+  z-index: 1;
+  vertical-align: middle;
+  flex-wrap: wrap;
+}
+
+.header-element {
+  display: inline-block;
+  margin: 0 auto;
+  text-decoration: none;
+  color: var(--text-color);
+  font-size: 18px;
+  font-weight: bold;
+  margin: 10px;
+}
+
+.header-element:hover {
+  color: var(--gradient-light-gold);
+}
+
+.current-subpage {
+  pointer-events: none;
+  user-select: none;
+  cursor: default;
+  color: white;
+}
+
+@media only screen and (min-width:0) and (max-width: 600px) {
+  #header {
+    padding: 20px;
+  }
+
+  .header-element {
+    font-size: 14px;
+    margin: 10px;
+  }
+}
+
+@media only screen and (min-width:601px) and (max-width: 960px) {
+  #header {
+    padding: 25px;
+  }
+
+  .header-element {
+    font-size: 16px;
+    margin: 10px;
+  }
+}
+
+@media only screen and (min-width: 961) and (max-width: 1280px) {
+}
+
+@media only screen and (min-width:1281) and (max-width: 1920px) {
+}
+
+@media only screen and (min-width:1921) {
+
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: var(--main-bg-color-dark); /* Dark background for dark mode */
+    color: var(--gradient-dark-gold); /* Dark text color for better contrast */
+  }
+
+  .location {
+    background-color: var(--content-bg-color-dark);
+  }
+
+}
+
+@media (prefers-color-scheme: dark) {
+  #header {
+    background-color: rgba(0, 0, 0, 1);
+  }
+
+  .header-element {
+      color: var(--gradient-dark-gold);
+    }
+  
+    .header-element:hover {
+      color: var(--gradient-light-gold);
+    }
+  
+    .current-subpage {
+      color: var(--gradient-light-gold);
+    }
+}

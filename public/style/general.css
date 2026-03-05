@@ -1,0 +1,37 @@
+:root {
+  --main-bg-color: #d3d3ce;
+  --content-bg-color: #f4ecea;
+  --button-bg-color: #75846f;
+  --button-bg-color-hover: #75846f;
+  --button-bg-color-active: #f4ecea;
+  --txt-color: #ffffff;
+
+  --main-bg-color-dark: #2d2d2d;
+  --content-bg-color-dark: #171717;
+  --button-bg-color-dark: #2d2d2d;
+  --button-bg-color-dark-hover: #2d2d2d;
+  --button-bg-color-dark-active: #171717;
+  --txt-color-dark: #B8860B;
+
+  --gradient-light-gold: #e6cc60;
+  --gradient-dark-gold: #B8860B;
+
+  --separator-color: white;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+@media (prefers-color-scheme: light) {
+  body {
+    background-color: var(--main-bg-color);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: var(--main-bg-color-dark);
+  }
+}

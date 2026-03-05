@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style/general.css">
+  <link rel="stylesheet" href="style/main-page.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+  <script src="js/countdownTimer.js"></script>
+  <script src="js/samsungNotifier.js"></script>
+  <script src="js/index.js"></script>
+  <title>Wedding Website - Home</title>
+</head>
+<body onload="initPage()">
+  <div class="main-container">
+    <img class="top-img" src="/media/resources/top-img.png" alt="">
+    <h1 class="heading-welcome">Welcome</h1>
+    <div class="txt-welcome">
+      <p>Lorem ipsum dolor sit amet,</p>
+
+      <p>consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.</p>
+
+      <p>At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, </p>
+
+      <p>consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt </p>
+
+      <p>ut labore et dolore magna aliquyam erat, sed diam voluptua.</p>
+    </div>
+
+    <div class="event-info-container">
+      <div class="event-date">
+        <h1>January 1st 1990</h1>
+      </div>
+      <div class="event-details-container">
+        <div class="event-details">
+          <div class="location">
+            <p class="event-detail-item">
+              <a class="location-element" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/">Street 1</a>
+            </p>
+            <p class="event-detail-item">
+              <a class="location-element" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/">ZipCode City</a>
+            </p>
+          </div>
+          <p class="event-detail-item">12:00</p>
+        </div>
+        <div class="event-countdown">
+          <h2>Countdown</h2>
+          <div id="countdown-timer">
+            <span id="days">0</span> Days
+            <span id="hours">0</span> hrs
+            <span id="minutes">0</span> min
+            <span id="seconds">0</span> sec
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="img-section">
+      <img class="section-image" src="/media/resources/section-img-1.png" alt="">
+      <img class="section-image" src="/media/resources/section-img-2.png" alt="">
+    </div>
+
+    <div class="button-wrapper">
+      <div class="row-wrapper-top">
+        <a class="menu-btns" id="btn-rsvp" href="/rsvp">
+          <img src="/media/resources/rsvp-icon.png" alt="">
+          <div class="img-overlay"></div>
+          RSVP
+        </a>
+        <a class="menu-btns" id="btn-program" href="/timetable">
+          <img src="/media/resources/schedule-icon.png" alt="">
+          <div class="img-overlay"></div>
+          Schedule
+        </a>
+        <a class="menu-btns" id="btn-pictures" href="/pictures">
+          <img src="/media/resources/pictures-icon.png" alt="">
+          <div class="img-overlay"></div>
+          Pictures
+        </a>
+      </div>
+      <div class="row-wrapper-top">    
+        <a class="menu-btns" id="btn-menu" href="/menu">
+          <img src="/media/resources/menu-icon.png" alt="">
+          <div class="img-overlay"></div>
+          Menu
+        </a>  
+        <a class="menu-btns" id="btn-parking" href="/parking">
+          <img src="/media/resources/parking-icon.png" alt="">
+          <div class="img-overlay"></div>
+          Parking
+        </a>
+        <a class="menu-btns" id="btn-accomodations" href="/accomodations">
+          <img src="/media/resources/accomodation-icon.png" alt="">
+          <div class="img-overlay"></div>
+          Accomodations
+        </a>
+      </div>
+      <div class="row-wrapper-top">
+        <p class="spacer"></p>
+        <a class="menu-btns" id="btn-logout" onclick="logoutUser()">
+          <img src="/media/resources/logout-icon.png" alt="">
+          <div class="img-overlay"></div>
+          Logout
+        </a>
+        <p class="spacer"></p>
+      </div>
+    </div>
+
+    <div class="img-section">
+      <img class="section-image" src="/media/resources/section-img-3.png" alt="">
+      <img class="section-image" src="/media/resources/section-img-4.png" alt="">
+    </div>
+
+    <!-- <p id="screen-dimensions" style="padding: 0px; margin: 0px"></p> -->
+  </div>
+
+  <!-- <script>
+    document.getElementById('screen-dimensions').textContent = `Screen Dimensions: ${window.innerWidth}W x ${window.innerHeight}H`;
+    window.addEventListener('resize', () => {
+      document.getElementById('screen-dimensions').textContent = `Screen Dimensions: ${window.innerWidth}W x ${window.innerHeight}H`;
+    });
+  </script> -->
+</body>
+</html>

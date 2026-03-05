@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style/general.css">
+  <link rel="stylesheet" href="style/header.css">
+  <link rel="stylesheet" href="style/rsvp.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+  <title>Wedding Website - RSVP</title>
+  <script src="js/rsvpAnimation.js"></script>
+  <script src="js/rsvp.js"></script>
+</head>
+<body onload="loadUserInfo()">
+  <div id="header">
+    <a href="/" class="header-element">Home</a>
+    <a href="/rsvp" class="header-element current-subpage">RSVP</a>
+    <a href="/timetable" class="header-element">Schedule</a>
+    <a href="/pictures" class="header-element">Pictures</a>
+    <a href="/menu" class="header-element">Menu</a>
+    <a href="/parking" class="header-element">Parking</a>
+    <a href="/accomodations" class="header-element">Accomodations</a>
+  </div>
+
+  <div id="main-container">
+    <div class="content-container">
+      <div id="content-area">
+        Please let us know here if you can come. You can update your response at any time via this page.
+      </div>
+      <div id="response-container">
+        <table id="response-grid">
+          <colgroup id="colgroups">
+            <col style="width: 33%;">
+            <col style="width: 1fr;">
+            <col style="width: 1fr;">
+          </colgroup>
+          <tr id="table-header">
+            <th></th>
+            <th>Will attend</th>
+            <th>Can't attend</th>
+          </tr>
+        </table>
+      </div>
+      <div id="status-div"></div>
+    </div>
+  </div>
+
+  <p id="screen-dimensions" style="padding: 0px; margin: 0px"></p>
+  <!-- <script>
+    document.getElementById('screen-dimensions').textContent = `Screen Dimensions: ${window.innerWidth}W x ${window.innerHeight}H`;
+    window.addEventListener('resize', () => {
+      document.getElementById('screen-dimensions').textContent = `Screen Dimensions: ${window.innerWidth}W x ${window.innerHeight}H`;
+    });
+  </script> -->
+</body>
+</html>

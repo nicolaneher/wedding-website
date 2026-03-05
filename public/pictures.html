@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style/general.css">
+  <link rel="stylesheet" href="style/pictures.css">
+  <link rel="stylesheet" href="style/header.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+  <title>Wedding Website - Pictures</title>
+  <script src="js/picturePageSSP.js"></script>
+  <script src="js/header.js"></script>
+</head>
+<body onload="initializePage()">
+  <div id="header">
+    <a href="/" class="header-element">Home</a>
+    <a href="/rsvp" class="header-element">RSVP</a>
+    <a href="/timetable" class="header-element">Schedule</a>
+    <a href="" class="header-element current-subpage">Pictures</a>
+    <a href="/menu" class="header-element">Menu</a>
+    <a href="/parking" class="header-element">Parking</a>
+    <a href="/accomodations" class="header-element">Accomodations</a>
+  </div>
+
+  <div class="main-container">
+    <form id="img-form" action="/pictures" method="post" enctype="multipart/form-data">
+      <label class="btn form-label">
+        <input id="file" name="file" type="file" multiple onchange="displayUploadInfo()">
+        Select files
+      </label>
+      <label class="upload-info form-label">
+        0 files selected
+      </label>
+      <img id="loading-spinner" src="/media/resources/spinner.webp" alt="Upload läuft...">
+      <button class="btn">Upload images</button>
+    </form>
+
+    <div class="img-container">
+      <div class="img-grid" id="img-grid">
+      </div>
+      <div id="pagination-bar">
+      </div>
+    </div>
+  </div>
+</body>
+</html>
